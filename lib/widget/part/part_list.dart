@@ -28,8 +28,6 @@ class _PartListState extends RefreshableState<PartList> {
 
   final Map<String, String> filters;
 
-  bool showFilterOptions = false;
-
   @override
   String getAppBarTitle() => title.isNotEmpty ? title : L10().parts;
 
@@ -61,6 +59,8 @@ class _PaginatedPartListState extends PaginatedSearchState<PaginatedPartList> {
     "name": L10().name,
     "in_stock": L10().stock,
     "IPN": L10().internalPartNumber,
+    "total_in_stock": L10().totalStock,
+    "creation_date": L10().creationDate,
   };
 
   @override
@@ -88,6 +88,28 @@ class _PaginatedPartListState extends PaginatedSearchState<PaginatedPartList> {
       "label": L10().filterTemplate,
       "help_text": L10().filterTemplateDetail,
     },
+    "locked": {
+      "label": L10().filterLocked,
+      "help_text": L10().filterLockedDetail,
+    },
+    "purchaseable": {
+      "label": L10().filterPurchaseable,
+      "help_text": L10().filterPurchaseableDetail,
+    },
+    "salable": {
+      "label": L10().filterSalable,
+      "help_text": L10().filterSalableDetail,
+    },
+    // Do not override the filter if this list only displays starred parts
+    if (!widget.filters.containsKey("starred"))
+      "starred": {
+        "label": L10().filterStarred,
+        "help_text": L10().filterStarredDetail,
+      },
+    "testable": {
+      "label": L10().filterTestable,
+      "help_text": L10().filterTestableDetail,
+    },
     "trackable": {
       "label": L10().filterTrackable,
       "help_text": L10().filterTrackableDetail,
@@ -100,6 +122,15 @@ class _PaginatedPartListState extends PaginatedSearchState<PaginatedPartList> {
       "label": L10().filterInStock,
       "help_text": L10().filterInStockDetail,
     },
+    "low_stock": {
+      "label": L10().filterLowStock,
+      "help_text": L10().filterLowStockDetail,
+    },
+    if (InvenTreeAPI().supportsPartOnOrderFilter)
+      "on_order": {
+        "label": L10().filterOnOrder,
+        "help_text": L10().filterOnOrderDetail,
+      },
   };
 
   @override

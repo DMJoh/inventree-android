@@ -1,3 +1,4 @@
+import "package:inventree/api.dart";
 import "package:inventree/inventree/model.dart";
 import "package:inventree/inventree/part.dart";
 
@@ -17,11 +18,15 @@ class InvenTreeBomItem extends InvenTreeModel {
   String get URL => "bom/";
 
   @override
+  List<String> get rolesRequired =>
+      InvenTreeAPI().supportsBomRole ? ["bom"] : ["part"];
+
+  @override
   Map<String, String> defaultFilters() {
     return {
       "sub_part_detail": "true",
       "part_detail": "true",
-      "show_pricing": "false",
+      "pricing": "false",
     };
   }
 

@@ -74,6 +74,8 @@
   "@allocateAuto": {},
   "allocateAutoDetail": "Automatically allocate required stock items to this order",
   "@allocateAutoDetail": {},
+  "allocateAutoInProgress": "Auto-allocate task in progress",
+  "@allocateAutoInProgress": {},
   "allocateStock": "הקצאת מלאי",
   "@allocateStock": {},
   "allocated": "מוקצה",
@@ -358,6 +360,8 @@
   "@deletePartDetail": {},
   "deleteSuccess": "פעולת המחיקה הצליחה",
   "@deleteSuccess": {},
+  "deliveryAddress": "Delivery Address",
+  "@deliveryAddress": {},
   "deliveryDate": "Delivery Date",
   "@deliveryDate": {},
   "description": "תיאור",
@@ -366,6 +370,10 @@
   "@destination": {},
   "destroyed": "מושמד",
   "@destroyed": {},
+  "copiedToClipboard": "Copied to clipboard",
+  "@copiedToClipboard": {},
+  "copyToClipboard": "Copy",
+  "@copyToClipboard": {},
   "details": "פרטים",
   "@details": {
     "description": "details"
@@ -468,18 +476,46 @@
   "@filterInProduction": {},
   "filterInProductionDetail": "Show parts in production",
   "@filterInProductionDetail": {},
+  "filterLocked": "Locked",
+  "@filterLocked": {},
+  "filterLockedDetail": "Show locked parts",
+  "@filterLockedDetail": {},
+  "filterLowStock": "Low Stock",
+  "@filterLowStock": {},
+  "filterLowStockDetail": "Show parts which are below their minimum stock level",
+  "@filterLowStockDetail": {},
+  "filterOnOrder": "On Order",
+  "@filterOnOrder": {},
+  "filterOnOrderDetail": "Show parts which are on order",
+  "@filterOnOrderDetail": {},
   "filterPrimary": "Primary",
   "@filterPrimary": {},
   "filterPrimaryDetail": "Show primary supplier parts",
   "@filterPrimaryDetail": {},
+  "filterPurchaseable": "Purchaseable",
+  "@filterPurchaseable": {},
+  "filterPurchaseableDetail": "Show parts which can be purchased",
+  "@filterPurchaseableDetail": {},
+  "filterSalable": "Salable",
+  "@filterSalable": {},
+  "filterSalableDetail": "Show parts which can be sold",
+  "@filterSalableDetail": {},
   "filterSerialized": "בסדרה",
   "@filterSerialized": {},
   "filterSerializedDetail": "הצג פריטי מלאי בסדרה",
   "@filterSerializedDetail": {},
+  "filterStarred": "Subscribed",
+  "@filterStarred": {},
+  "filterStarredDetail": "Show parts you are subscribed to",
+  "@filterStarredDetail": {},
   "filterTemplate": "תבנית",
   "@filterTemplate": {},
   "filterTemplateDetail": "הצג חלקי תבנית",
   "@filterTemplateDetail": {},
+  "filterTestable": "Testable",
+  "@filterTestable": {},
+  "filterTestableDetail": "Show testable parts",
+  "@filterTestableDetail": {},
   "filterTrackable": "ניתן למעקב",
   "@filterTrackable": {},
   "filterTrackableDetail": "הצג פריטים שניתנים למעקב",
@@ -836,6 +872,12 @@
   "@printLabelFailure": {},
   "printLabelSuccess": "תווית נשלחה למדפסת",
   "@printLabelSuccess": {},
+  "printLabelInProgress": "Label printing in progress",
+  "@printLabelInProgress": {},
+  "printLabelTimeout": "Label printing timed out",
+  "@printLabelTimeout": {},
+  "printLabelWorkerNotRunning": "Label printing timed out: the server's background worker is not running",
+  "@printLabelWorkerNotRunning": {},
   "profile": "פרופיל",
   "@profile": {},
   "profileAdd": "הוסף פרופיל שרת",
@@ -912,6 +954,8 @@
   "@receivedFilterDetail": {},
   "receiveItem": "קבל פריט",
   "@receiveItem": {},
+  "receivingCompany": "Receiving Company",
+  "@receivingCompany": {},
   "receivedItem": "פריט מלאי שהתקבל",
   "@receivedItem": {},
   "reference": "הפניה",
@@ -1186,6 +1230,14 @@
   "@stockItems": {},
   "stockItemCreate": "פריט מלאי חדש",
   "@stockItemCreate": {},
+  "stockItemsCreated": "{count} stock items created",
+  "@stockItemsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockItemCreateDetail": "צור פריט מלאי חדש במיקום זה",
   "@stockItemCreateDetail": {},
   "stockItemDelete": "מחק פריט מלאי",
@@ -1240,6 +1292,8 @@
   "@suppliedParts": {},
   "supplier": "ספק",
   "@supplier": {},
+  "supplierAddress": "Supplier Address",
+  "@supplierAddress": {},
   "supplierPart": "פריט ספק",
   "@supplierPart": {},
   "supplierPartEdit": "ערוך פריט ספק",
@@ -1256,6 +1310,12 @@
   "@supplierReference": {},
   "switchCamera": "Switch Camera",
   "@switchCamera": {},
+  "scanModeLinear": "Linear barcode mode",
+  "@scanModeLinear": {},
+  "scanModeLinearDetail": "Use a narrow scan area for linear barcodes in the camera scanner",
+  "@scanModeLinearDetail": {},
+  "scanModeSquare": "QR / 2D code mode",
+  "@scanModeSquare": {},
   "system": "System",
   "@system": {},
   "takePicture": "צלם תמונה",
@@ -1294,6 +1354,8 @@
   "@toggleTorch": {},
   "totalPrice": "מחיר כולל",
   "@totalPrice": {},
+  "totalStock": "Total Stock",
+  "@totalStock": {},
   "trackingNumber": "Tracking Number",
   "@trackingNumber": {},
   "transfer": "העבר",
@@ -1411,5 +1473,59 @@
   "currency": "Currency",
   "@currency": {},
   "priceBreaks": "Price Breaks",
-  "@priceBreaks": {}
+  "@priceBreaks": {},
+  "appBuild": "Build",
+  "@appBuild": {
+    "description": "Application build number label (e.g. 1.2.3 - Build 45)"
+  },
+  "locationUnknown": "Unknown Location",
+  "@locationUnknown": {},
+  "partDetailMissing": "Missing part detail",
+  "@partDetailMissing": {},
+  "quantityExceedsMax": "Quantity must not exceed {max}",
+  "@quantityExceedsMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "reset": "Reset",
+  "@reset": {},
+  "serialNumberShort": "SN {serial}",
+  "@serialNumberShort": {
+    "description": "Abbreviated serial number",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierPartMissing": "Supplier part not defined",
+  "@supplierPartMissing": {},
+  "unsupportedFieldType": "Unsupported field type: '{type}' for field '{field}'",
+  "@unsupportedFieldType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedModel": "Unsupported model",
+  "@unsupportedModel": {},
+  "unsupportedModelDetail": "Rendering not supported for model '{model}'",
+  "@unsupportedModelDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomIn": "Zoom In",
+  "@zoomIn": {},
+  "zoomOut": "Zoom Out",
+  "@zoomOut": {}
 }

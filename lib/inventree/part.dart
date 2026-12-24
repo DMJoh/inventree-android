@@ -28,8 +28,9 @@ class InvenTreePartCategory extends InvenTreeModel {
 
   static const String MODEL_TYPE = "partcategory";
 
+  // Part categories have a separate role (all supported server versions)
   @override
-  List<String> get rolesRequired => ["part"];
+  List<String> get rolesRequired => ["part_category"];
 
   // Navigate to a detail page for this item
   @override
@@ -214,12 +215,19 @@ class InvenTreePart extends InvenTreeModel {
         });
   }
 
+  // API endpoints for this part (relative to the API root)
+  String get serialNumbersUrl => "${URL}${pk}/serial-numbers/";
+
+  String get requirementsUrl => "${URL}${pk}/requirements/";
+
+  String get pricingUrl => InvenTreeAPI().supportsPricingRole
+      ? "pricing/part/${pk}/"
+      : "${URL}${pk}/pricing/";
+
   // Request requirements information for this part
   Future<InvenTreePartRequirements?> getRequirements() async {
     try {
-      final response = await InvenTreeAPI().get(
-        "/api/part/${pk}/requirements/",
-      );
+      final response = await InvenTreeAPI().get(requirementsUrl);
       if (response.isValid()) {
         final requirementsData = response.data;
 
@@ -243,12 +251,8 @@ class InvenTreePart extends InvenTreeModel {
       return null;
     }
 
-    final String url = api.supportsPricingRole
-        ? "/api/pricing/part/${pk}/"
-        : "/api/part/${pk}/pricing/";
-
     try {
-      final response = await api.get(url);
+      final response = await api.get(pricingUrl);
       if (response.isValid()) {
         final pricingData = response.data;
 
@@ -355,10 +359,6 @@ class InvenTreePart extends InvenTreeModel {
 
   // Get the number of units being build for this Part
   double get building => getDouble("building");
-
-  // Get the number of BOMs this Part is used in (if it is a component)
-  int get usedInCount =>
-      jsondata.containsKey("used_in") ? getInt("used_in", backup: 0) : 0;
 
   bool get isAssembly => getBool("assembly");
 
@@ -510,7 +510,8 @@ class InvenTreePartPricing extends InvenTreeModel {
     : super.fromJson(json);
 
   @override
-  List<String> get rolesRequired => ["part"];
+  List<String> get rolesRequired =>
+      InvenTreeAPI().supportsPricingRole ? ["pricing"] : ["part"];
 
   @override
   InvenTreeModel createFromJson(Map<String, dynamic> json) =>

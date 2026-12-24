@@ -74,6 +74,8 @@
   "@allocateAuto": {},
   "allocateAutoDetail": "自动将所需库存项分配到此订单",
   "@allocateAutoDetail": {},
+  "allocateAutoInProgress": "自动分配任务进行中",
+  "@allocateAutoInProgress": {},
   "allocateStock": "分配库存",
   "@allocateStock": {},
   "allocated": "已分配",
@@ -358,6 +360,8 @@
   "@deletePartDetail": {},
   "deleteSuccess": "删除操作成功",
   "@deleteSuccess": {},
+  "deliveryAddress": "交货地址",
+  "@deliveryAddress": {},
   "deliveryDate": "交货日期",
   "@deliveryDate": {},
   "description": "描述",
@@ -366,6 +370,10 @@
   "@destination": {},
   "destroyed": "销毁",
   "@destroyed": {},
+  "copiedToClipboard": "已复制到剪贴板",
+  "@copiedToClipboard": {},
+  "copyToClipboard": "复制",
+  "@copyToClipboard": {},
   "details": "详情",
   "@details": {
     "description": "details"
@@ -468,18 +476,46 @@
   "@filterInProduction": {},
   "filterInProductionDetail": "显示生产中的零件",
   "@filterInProductionDetail": {},
+  "filterLocked": "已锁定",
+  "@filterLocked": {},
+  "filterLockedDetail": "显示已锁定的零件",
+  "@filterLockedDetail": {},
+  "filterLowStock": "低库存",
+  "@filterLowStock": {},
+  "filterLowStockDetail": "显示低于最低库存水平的零件",
+  "@filterLowStockDetail": {},
+  "filterOnOrder": "订购中",
+  "@filterOnOrder": {},
+  "filterOnOrderDetail": "显示订购中的零件",
+  "@filterOnOrderDetail": {},
   "filterPrimary": "首选",
   "@filterPrimary": {},
   "filterPrimaryDetail": "显示首选供应商零件",
   "@filterPrimaryDetail": {},
+  "filterPurchaseable": "可采购",
+  "@filterPurchaseable": {},
+  "filterPurchaseableDetail": "显示可采购的零件",
+  "@filterPurchaseableDetail": {},
+  "filterSalable": "可销售",
+  "@filterSalable": {},
+  "filterSalableDetail": "显示可销售的零件",
+  "@filterSalableDetail": {},
   "filterSerialized": "已序列化",
   "@filterSerialized": {},
   "filterSerializedDetail": "显示已序列化的库存项",
   "@filterSerializedDetail": {},
+  "filterStarred": "已订阅",
+  "@filterStarred": {},
+  "filterStarredDetail": "显示您已订阅的零件",
+  "@filterStarredDetail": {},
   "filterTemplate": "模板",
   "@filterTemplate": {},
   "filterTemplateDetail": "显示模板零件",
   "@filterTemplateDetail": {},
+  "filterTestable": "可测试",
+  "@filterTestable": {},
+  "filterTestableDetail": "显示可测试的零件",
+  "@filterTestableDetail": {},
   "filterTrackable": "可追踪",
   "@filterTrackable": {},
   "filterTrackableDetail": "显示可追踪的零件",
@@ -836,6 +872,12 @@
   "@printLabelFailure": {},
   "printLabelSuccess": "标签已发送到打印机",
   "@printLabelSuccess": {},
+  "printLabelInProgress": "标签打印进行中",
+  "@printLabelInProgress": {},
+  "printLabelTimeout": "标签打印超时",
+  "@printLabelTimeout": {},
+  "printLabelWorkerNotRunning": "标签打印超时：服务器的后台工作进程未运行",
+  "@printLabelWorkerNotRunning": {},
   "profile": "配置文件",
   "@profile": {},
   "profileAdd": "添加服务器配置文件",
@@ -912,6 +954,8 @@
   "@receivedFilterDetail": {},
   "receiveItem": "接收",
   "@receiveItem": {},
+  "receivingCompany": "收货公司",
+  "@receivingCompany": {},
   "receivedItem": "收到的库存项",
   "@receivedItem": {},
   "reference": "参考",
@@ -1186,6 +1230,14 @@
   "@stockItems": {},
   "stockItemCreate": "新建库存项",
   "@stockItemCreate": {},
+  "stockItemsCreated": "已创建 {count} 个库存项",
+  "@stockItemsCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "stockItemCreateDetail": "在此位置创建新的库存项",
   "@stockItemCreateDetail": {},
   "stockItemDelete": "删除库存项",
@@ -1240,6 +1292,8 @@
   "@suppliedParts": {},
   "supplier": "供应商",
   "@supplier": {},
+  "supplierAddress": "供应商地址",
+  "@supplierAddress": {},
   "supplierPart": "供应商零件",
   "@supplierPart": {},
   "supplierPartEdit": "编辑供应商零件",
@@ -1256,6 +1310,12 @@
   "@supplierReference": {},
   "switchCamera": "切换摄像头",
   "@switchCamera": {},
+  "scanModeLinear": "一维条码模式",
+  "@scanModeLinear": {},
+  "scanModeLinearDetail": "在相机扫描时使用较窄的扫描区域来读取一维条码",
+  "@scanModeLinearDetail": {},
+  "scanModeSquare": "二维码 / 二维条码模式",
+  "@scanModeSquare": {},
   "system": "系统",
   "@system": {},
   "takePicture": "拍照",
@@ -1294,6 +1354,8 @@
   "@toggleTorch": {},
   "totalPrice": "总价",
   "@totalPrice": {},
+  "totalStock": "库存总量",
+  "@totalStock": {},
   "trackingNumber": "运单号",
   "@trackingNumber": {},
   "transfer": "调拨",
@@ -1411,5 +1473,59 @@
   "currency": "币种",
   "@currency": {},
   "priceBreaks": "阶梯价格",
-  "@priceBreaks": {}
+  "@priceBreaks": {},
+  "appBuild": "构建号",
+  "@appBuild": {
+    "description": "Application build number label (e.g. 1.2.3 - Build 45)"
+  },
+  "locationUnknown": "未知库存地点",
+  "@locationUnknown": {},
+  "partDetailMissing": "缺少零件详情",
+  "@partDetailMissing": {},
+  "quantityExceedsMax": "数量不得超过 {max}",
+  "@quantityExceedsMax": {
+    "placeholders": {
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "reset": "重置",
+  "@reset": {},
+  "serialNumberShort": "序列号 {serial}",
+  "@serialNumberShort": {
+    "description": "Abbreviated serial number",
+    "placeholders": {
+      "serial": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierPartMissing": "未定义供应商零件",
+  "@supplierPartMissing": {},
+  "unsupportedFieldType": "字段“{field}”的类型“{type}”不受支持",
+  "@unsupportedFieldType": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedModel": "不支持的模型",
+  "@unsupportedModel": {},
+  "unsupportedModelDetail": "不支持渲染模型“{model}”",
+  "@unsupportedModelDetail": {
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "zoomIn": "放大",
+  "@zoomIn": {},
+  "zoomOut": "缩小",
+  "@zoomOut": {}
 }
